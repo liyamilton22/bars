@@ -26,6 +26,7 @@ Vue 3 + ASP.NET Core + PostgreSQL
 - [ЛР2: матрица требований](docs/requirements-matrix.md)
 - [ЛР8: REST — создание, чтение, назначение и статус](docs/reports/lab-08.md)
 - [Коллекция Postman для ЛР8](docs/api-collection/tickets.postman_collection.json)
+- [ЛР9: PostgreSQL и SQL](docs/reports/lab-09.md)
 
 - ## Запуск клиента
 
@@ -57,3 +58,14 @@ dotnet run
 - данные заявок пока хранятся в памяти и после перезапуска пропадут;
 - `/health` проверяет только то, что процесс жив, а не создание заявки;
 - настоящее создание заявки (POST /api/tickets) появится в ЛР8.
+
+## База данных (ЛР9)
+
+SQL-файлы лежат в `db/`:
+- `db/schema.sql` — схема (таблицы, связи, CHECK, индексы);
+- `db/seed.sql` — учебные данные (4 статуса);
+- `db/queries.sql` — фильтр, сортировка, JOIN, GROUP BY.
+
+Запуск через pgAdmin: создать БД `course_tickets`, выполнить файлы по очереди в Query Tool.
+
+Пароли в Git не хранятся.
