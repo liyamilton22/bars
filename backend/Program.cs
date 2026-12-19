@@ -1,4 +1,6 @@
+using backend.Data;
 using backend.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,8 +8,15 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// DI: сервис регистрируется здесь, контроллер получает его через конструктор
-builder.Services.AddSingleton<ITicketService, TicketService>();
+var connectionString = builder.Configuration.GetConnectionString("Default")
+    ?? throw new InvalidOperationException("ConnectionStrings:Default не настроена");
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
+// DI: сервис регистрируется здесь, контроллер получает его через конструктор.
+// Для EF Core — Scoped: контекст живёт в пределах одного HTTP-запроса.
+builder.Services.AddScoped<ITicketService, TicketService>();
 
 var app = builder.Build();
 
@@ -28,7 +37,7 @@ app.MapGet("/info", (IWebHostEnvironment env) => Results.Ok(new
 {
     name = "Reconstruction Monitoring API",
     environment = env.EnvironmentName,
-    version = "ЛР7"
+    version = "ЛР10"
 }));
 
 app.Run();

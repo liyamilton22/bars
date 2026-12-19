@@ -1,25 +1,33 @@
+using backend.Data;
 using backend.Dtos;
 using backend.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace backend.Services;
 
 public class TicketService : ITicketService
 {
-    private readonly List<Ticket> _items = new();
-    private int _nextId = 1;
+    private readonly AppDbContext _db;
 
-    public int Count() => _items.Count;
+    public TicketService(AppDbContext db)
+    {
+        _db = db;
+    }
 
-    public IReadOnlyList<Ticket> GetAll() => _items;
+    public int Count() => _db.Tickets.Count();
 
-    public Ticket? GetById(int id) => _items.FirstOrDefault(t => t.Id == id);
+    public IReadOnlyList<Ticket> GetAll() =>
+        _db.Tickets.AsNoTracking().OrderBy(t => t.Id).ToList();
+
+    public Ticket? GetById(int id) =>
+        _db.Tickets.FirstOrDefault(t => t.Id == id);
 
     public Ticket Create(CreateTicketRequest request)
     {
+        var nextId = (_db.Tickets.Max(t => (int?)t.Id) ?? 0) + 1;
         var ticket = new Ticket
         {
-            Id = _nextId,
-            Number = $"REC-{_nextId:D4}",
+            Number = $"REC-{nextId:D4}",
             Title = request.Title!.Trim(),
             Description = request.Description!.Trim(),
             Status = TicketStatuses.New,
@@ -28,28 +36,30 @@ public class TicketService : ITicketService
             AssigneeUserId = null,
             CreatedAt = DateTime.UtcNow
         };
-        _nextId++;
-        _items.Add(ticket);
+        _db.Tickets.Add(ticket);
+        _db.SaveChanges();
         return ticket;
     }
 
     public Ticket? Assign(int id, int assigneeUserId)
     {
-        var ticket = GetById(id);
+        var ticket = _db.Tickets.FirstOrDefault(t => t.Id == id);
         if (ticket is null) return null;
         ticket.AssigneeUserId = assigneeUserId;
+        _db.SaveChanges();
         return ticket;
     }
 
     public Ticket? ChangeStatus(int id, string status)
     {
-        var ticket = GetById(id);
+        var ticket = _db.Tickets.FirstOrDefault(t => t.Id == id);
         if (ticket is null) return null;
         ticket.Status = status;
         if (status == TicketStatuses.Closed)
         {
             ticket.CompletedAt = DateTime.UtcNow;
         }
+        _db.SaveChanges();
         return ticket;
     }
 }

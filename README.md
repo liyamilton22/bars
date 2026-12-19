@@ -27,6 +27,7 @@ Vue 3 + ASP.NET Core + PostgreSQL
 - [ЛР8: REST — создание, чтение, назначение и статус](docs/reports/lab-08.md)
 - [Коллекция Postman для ЛР8](docs/api-collection/tickets.postman_collection.json)
 - [ЛР9: PostgreSQL и SQL](docs/reports/lab-09.md)
+- [ЛР10: EF Core — сервер пишет в базу](docs/reports/lab-10.md)
 
 - ## Запуск клиента
 
@@ -69,3 +70,10 @@ SQL-файлы лежат в `db/`:
 Запуск через pgAdmin: создать БД `course_tickets`, выполнить файлы по очереди в Query Tool.
 
 Пароли в Git не хранятся.
+## EF Core (ЛР10)
+
+Сервер использует EF Core + Npgsql. Строка подключения хранится в user-secrets (вне Git):
+cd backend
+dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=course_tickets;Username=postgres;Password=..."
+
+Миграции: `backend/Migrations/`. Применить: `dotnet ef database update`.

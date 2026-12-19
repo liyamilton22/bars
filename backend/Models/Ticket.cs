@@ -6,13 +6,17 @@ public class Ticket
     public string Number { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    public string Status { get; set; } = TicketStatuses.New;
     public int SiteId { get; set; }
+    public string Status { get; set; } = TicketStatuses.New;
+    public DateTime CreatedAt { get; set; }
     public int CreatedByUserId { get; set; }
     public int? AssigneeUserId { get; set; }
-    public DateTime CreatedAt { get; set; }
     public DateOnly? PlannedDate { get; set; }
     public DateTime? CompletedAt { get; set; }
+
+    public Site? Site { get; set; }
+    public User? CreatedByUser { get; set; }
+    public User? AssigneeUser { get; set; }
 }
 
 public static class TicketStatuses
