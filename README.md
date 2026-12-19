@@ -24,6 +24,9 @@ Vue 3 + ASP.NET Core + PostgreSQL
 - [ЛР2: модель данных](docs/data-model.md)
 - [ЛР2: API-контракт](docs/api-contract.md)
 - [ЛР2: матрица требований](docs/requirements-matrix.md)
+- [ЛР8: REST — создание, чтение, назначение и статус](docs/reports/lab-08.md)
+- [Коллекция Postman для ЛР8](docs/api-collection/tickets.postman_collection.json)
+
 - ## Запуск клиента
 
 ```
@@ -45,6 +48,10 @@ dotnet run
 - Swagger: http://localhost:5000/swagger
 - Проверка живости: http://localhost:5000/health
 - Информация о приложении: http://localhost:5000/info
+
+Данные заявок пока хранятся в памяти и после перезапуска пропадают (это нормально для ЛР8).
+
+Ресурс: `tickets`. Поля: `id`, `number` (`REC-0001`), `title`, `description`, `status`, `siteId`, `createdByUserId`, `assigneeUserId`, `createdAt`, `plannedDate`, `completedAt`.
 
 Ограничения ЛР7:
 - данные заявок пока хранятся в памяти и после перезапуска пропадут;

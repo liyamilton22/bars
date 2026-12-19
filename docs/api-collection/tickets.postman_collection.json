@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "bars — ЛР8 (tickets)",
+    "_postman_id": "b7e1c2d3-4f5a-4b6c-8d9e-0a1b2c3d4e5f",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" }
+  ],
+  "item": [
+    {
+      "name": "POST /api/tickets — создание (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tickets",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Замена кабельной линии, этап 1\",\n  \"siteId\": 3,\n  \"description\": \"Контроль сроков замены кабеля на участке 1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/tickets — короткий title (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/tickets",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"abc\",\n  \"siteId\": 3,\n  \"description\": \"Контроль сроков замены кабеля на участке 1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/tickets — список (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tickets"
+      }
+    },
+    {
+      "name": "GET /api/tickets/999999 — не найдено (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tickets/999999"
+      }
+    },
+    {
+      "name": "PATCH /api/tickets/1/status — без исполнителя (409)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/tickets/1/status",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"InProgress\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/tickets/1/assignee — назначение (200)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/tickets/1/assignee",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assigneeUserId\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/tickets/1/status — после назначения (200)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/tickets/1/status",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"InProgress\"\n}"
+        }
+      }
+    }
+  ]
+}

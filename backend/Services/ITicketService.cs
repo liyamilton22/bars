@@ -1,8 +1,14 @@
+using backend.Dtos;
+using backend.Models;
+
 namespace backend.Services;
 
-// Интерфейс правил работы с заявками. Реализация подставляется через DI,
-// поэтому позже хранилище в памяти заменится на PostgreSQL без правки контроллера.
 public interface ITicketService
 {
+    IReadOnlyList<Ticket> GetAll();
+    Ticket? GetById(int id);
+    Ticket Create(CreateTicketRequest request);
+    Ticket? Assign(int id, int assigneeUserId);
+    Ticket? ChangeStatus(int id, string status);
     int Count();
 }

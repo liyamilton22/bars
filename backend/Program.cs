@@ -7,7 +7,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // DI: сервис регистрируется здесь, контроллер получает его через конструктор
-builder.Services.AddScoped<ITicketService, TicketService>();
+builder.Services.AddSingleton<ITicketService, TicketService>();
 
 var app = builder.Build();
 
