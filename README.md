@@ -28,6 +28,8 @@ Vue 3 + ASP.NET Core + PostgreSQL
 - [Коллекция Postman для ЛР8](docs/api-collection/tickets.postman_collection.json)
 - [ЛР9: PostgreSQL и SQL](docs/reports/lab-09.md)
 - [ЛР10: EF Core — сервер пишет в базу](docs/reports/lab-10.md)
+- [ЛР11: Вход и права](docs/reports/lab-11.md)
+- [Матрица ролей](docs/role-matrix.md)
 
 - ## Запуск клиента
 
@@ -77,3 +79,9 @@ cd backend
 dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=course_tickets;Username=postgres;Password=..."
 
 Миграции: `backend/Migrations/`. Применить: `dotnet ef database update`.
+
+## Аутентификация (ЛР11)
+
+JWT (Bearer-токен). Вход: `POST /api/auth/login` с `{"login":"dispatcher","password":"Passw0rd!"}`.
+Учебные учётки: `dispatcher` / `executor`, пароль `Passw0rd!` (в БД хранится hash).
+JWT-ключ задаётся в user-secrets (`Jwt:Key`), в Git не хранится.

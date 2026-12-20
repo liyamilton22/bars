@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import TicketList from './pages/TicketList.vue'
 import TicketNew from './pages/TicketNew.vue'
 import Login from './pages/Login.vue'
+import { isAuthenticated } from './api/tickets'
 
 const routes = [
     { path: '/', component: TicketList },
@@ -13,6 +14,16 @@ const routes = [
 const router = createRouter({
     history: createWebHistory(),
     routes
+})
+
+router.beforeEach((to) => {
+    if (to.path !== '/login' && !isAuthenticated()) {
+        return '/login'
+    }
+    if (to.path === '/login' && isAuthenticated()) {
+        return '/'
+    }
+    return true
 })
 
 export default router

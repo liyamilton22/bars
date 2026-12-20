@@ -22,7 +22,7 @@ public class TicketService : ITicketService
     public Ticket? GetById(int id) =>
         _db.Tickets.FirstOrDefault(t => t.Id == id);
 
-    public Ticket Create(CreateTicketRequest request)
+    public Ticket Create(CreateTicketRequest request, int createdByUserId)
     {
         var nextId = (_db.Tickets.Max(t => (int?)t.Id) ?? 0) + 1;
         var ticket = new Ticket
@@ -32,7 +32,7 @@ public class TicketService : ITicketService
             Description = request.Description!.Trim(),
             Status = TicketStatuses.New,
             SiteId = request.SiteId,
-            CreatedByUserId = 1,
+            CreatedByUserId = createdByUserId,
             AssigneeUserId = null,
             CreatedAt = DateTime.UtcNow
         };

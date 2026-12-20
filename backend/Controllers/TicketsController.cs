@@ -1,12 +1,15 @@
+using System.Security.Claims;
 using backend.Dtos;
 using backend.Models;
 using backend.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace backend.Controllers;
 
 [ApiController]
 [Route("api/tickets")]
+[Authorize]
 public class TicketsController : ControllerBase
 {
     private readonly ITicketService _service;
@@ -17,6 +20,12 @@ public class TicketsController : ControllerBase
         _service = service;
         _logger = logger;
     }
+
+    private int CurrentUserId =>
+        int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "0");
+
+    private string CurrentRole =>
+        User.FindFirstValue(ClaimTypes.Role) ?? string.Empty;
 
     [HttpGet]
     public ActionResult<IEnumerable<TicketResponse>> GetAll()
@@ -34,6 +43,7 @@ public class TicketsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Dispatcher")]
     public ActionResult<TicketResponse> Create([FromBody] CreateTicketRequest request)
     {
         var validationError = Validate(request);
@@ -44,7 +54,7 @@ public class TicketsController : ControllerBase
 
         try
         {
-            var ticket = _service.Create(request);
+            var ticket = _service.Create(request, CurrentUserId);
             var response = ToResponse(ticket);
             return CreatedAtAction(nameof(GetById), new { id = ticket.Id }, response);
         }
@@ -62,6 +72,7 @@ public class TicketsController : ControllerBase
     }
 
     [HttpPatch("{id:int}/assignee")]
+    [Authorize(Roles = "Dispatcher")]
     public ActionResult<TicketResponse> Assign(int id, [FromBody] AssignTicketRequest request)
     {
         if (request.AssigneeUserId <= 0)
@@ -85,6 +96,11 @@ public class TicketsController : ControllerBase
 
         var ticket = _service.GetById(id);
         if (ticket is null) return NotFound(new { error = "Заявка не найдена" });
+
+        if (CurrentRole == "Executor" && ticket.AssigneeUserId != CurrentUserId)
+        {
+            return Forbid();
+        }
 
         if (request.Status == TicketStatuses.InProgress && ticket.AssigneeUserId is null)
         {
