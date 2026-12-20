@@ -140,6 +140,7 @@ public class TicketsController : ControllerBase
         SiteId = t.SiteId,
         CreatedByUserId = t.CreatedByUserId,
         AssigneeUserId = t.AssigneeUserId,
+        AssigneeUserName = t.AssigneeUser?.FullName,
         CreatedAt = t.CreatedAt,
         PlannedDate = t.PlannedDate,
         CompletedAt = t.CompletedAt

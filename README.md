@@ -21,6 +21,12 @@
 - [ЛР12: сквозная сборка](docs/reports/lab-12.md)
 - [Приёмочная проверка](docs/acceptance-check.md)
 - [Известные ограничения](docs/known-defects.md)
+- [ЛР12: сквозная сборка](docs/reports/lab-12.md)
+- [Приёмочная проверка](docs/acceptance-check.md)
+- [ЛР13: предзащита](docs/reports/lab-13.md)
+- [Предзащита — повтор критериев](docs/predefense-check.md)
+- [Пояснительная записка](docs/kursovaya-zapiska.md)
+- [Известные дефекты](docs/known-defects.md)
 
 ## Развёртывание
 

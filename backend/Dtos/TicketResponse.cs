@@ -10,6 +10,7 @@ public class TicketResponse
     public int SiteId { get; set; }
     public int CreatedByUserId { get; set; }
     public int? AssigneeUserId { get; set; }
+    public string? AssigneeUserName { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateOnly? PlannedDate { get; set; }
     public DateTime? CompletedAt { get; set; }

@@ -17,10 +17,15 @@ public class TicketService : ITicketService
     public int Count() => _db.Tickets.Count();
 
     public IReadOnlyList<Ticket> GetAll() =>
-        _db.Tickets.AsNoTracking().OrderBy(t => t.Id).ToList();
+        _db.Tickets.AsNoTracking()
+            .Include(t => t.AssigneeUser)
+            .OrderBy(t => t.Id)
+            .ToList();
 
     public Ticket? GetById(int id) =>
-        _db.Tickets.FirstOrDefault(t => t.Id == id);
+        _db.Tickets
+            .Include(t => t.AssigneeUser)
+            .FirstOrDefault(t => t.Id == id);
 
     public Ticket Create(CreateTicketRequest request, int createdByUserId)
     {
@@ -43,17 +48,26 @@ public class TicketService : ITicketService
 
     public Ticket? Assign(int id, int assigneeUserId)
     {
-        var ticket = _db.Tickets.FirstOrDefault(t => t.Id == id);
+        var ticket = _db.Tickets
+            .Include(t => t.AssigneeUser)
+            .FirstOrDefault(t => t.Id == id);
         if (ticket is null) return null;
+
         ticket.AssigneeUserId = assigneeUserId;
         _db.SaveChanges();
+
+        // подгружаем имя назначенного исполнителя для ответа
+        _db.Entry(ticket).Reference(t => t.AssigneeUser).Load();
         return ticket;
     }
 
     public Ticket? ChangeStatus(int id, string status)
     {
-        var ticket = _db.Tickets.FirstOrDefault(t => t.Id == id);
+        var ticket = _db.Tickets
+            .Include(t => t.AssigneeUser)
+            .FirstOrDefault(t => t.Id == id);
         if (ticket is null) return null;
+
         ticket.Status = status;
         if (status == TicketStatuses.Closed)
         {

@@ -12,6 +12,11 @@
         Closed: 'Закрыта',
         Cancelled: 'Отменена'
     }
+
+    function assigneeLabel(item) {
+        if (!item.assigneeUserId) return 'не назначен'
+        return item.assigneeUserName || `id ${item.assigneeUserId}`
+    }
 </script>
 
 <template>
@@ -19,23 +24,26 @@
         <table>
             <thead>
                 <tr>
+                    <th>ID</th>
                     <th>Номер</th>
                     <th>Тема</th>
                     <th>Описание</th>
                     <th>Сетевое</th>
+                    <th>Исполнитель</th>
                     <th>Статус</th>
                 </tr>
             </thead>
             <tbody>
                 <tr v-if="items.length === 0">
-                    <td colspan="5" class="empty">Заявок пока нет</td>
+                    <td colspan="7" class="empty">Заявок пока нет</td>
                 </tr>
                 <tr v-for="item in items" :key="item.id">
+                    <td>{{ item.id }}</td>
                     <td>{{ item.number }}</td>
                     <td>{{ item.title }}</td>
-                    <!-- Важно: интерполяция {{ }}, а не v-html — защита от XSS -->
                     <td>{{ item.description }}</td>
                     <td>{{ item.siteId }}</td>
+                    <td>{{ assigneeLabel(item) }}</td>
                     <td>{{ statusLabels[item.status] ?? item.status }}</td>
                 </tr>
             </tbody>
