@@ -227,3 +227,8 @@ dist/
 
 **/bin/
 **/obj/
+*.user
+appsettings.Local.json
+*.db
+*.dump
+*.backup
