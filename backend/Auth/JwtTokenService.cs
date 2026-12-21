@@ -16,14 +16,14 @@ public class JwtTokenService
         _options = options.Value;
     }
 
-    public string CreateToken(User user)
+    public string CreateToken(User user, string roleCode)
     {
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new Claim(ClaimTypes.Name, user.Login),
-            new Claim(ClaimTypes.Role, user.Role)
+            new Claim(ClaimTypes.Role, roleCode)
         };
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_options.Key));

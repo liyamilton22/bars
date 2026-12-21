@@ -7,7 +7,7 @@ public class Ticket
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public int SiteId { get; set; }
-    public string Status { get; set; } = TicketStatuses.New;
+    public int StatusId { get; set; }
     public DateTime CreatedAt { get; set; }
     public int CreatedByUserId { get; set; }
     public int? AssigneeUserId { get; set; }
@@ -15,6 +15,7 @@ public class Ticket
     public DateTime? CompletedAt { get; set; }
 
     public Site? Site { get; set; }
+    public Status? Status { get; set; }
     public User? CreatedByUser { get; set; }
     public User? AssigneeUser { get; set; }
 }

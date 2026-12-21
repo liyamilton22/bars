@@ -19,23 +19,26 @@ public class TicketService : ITicketService
     public IReadOnlyList<Ticket> GetAll() =>
         _db.Tickets.AsNoTracking()
             .Include(t => t.AssigneeUser)
+            .Include(t => t.Status)
             .OrderBy(t => t.Id)
             .ToList();
 
     public Ticket? GetById(int id) =>
         _db.Tickets
             .Include(t => t.AssigneeUser)
+            .Include(t => t.Status)
             .FirstOrDefault(t => t.Id == id);
 
     public Ticket Create(CreateTicketRequest request, int createdByUserId)
     {
+        var newStatus = _db.Statuses.First(s => s.Code == TicketStatuses.New);
         var nextId = (_db.Tickets.Max(t => (int?)t.Id) ?? 0) + 1;
         var ticket = new Ticket
         {
             Number = $"REC-{nextId:D4}",
             Title = request.Title!.Trim(),
             Description = request.Description!.Trim(),
-            Status = TicketStatuses.New,
+            StatusId = newStatus.Id,
             SiteId = request.SiteId,
             CreatedByUserId = createdByUserId,
             AssigneeUserId = null,
@@ -43,6 +46,8 @@ public class TicketService : ITicketService
         };
         _db.Tickets.Add(ticket);
         _db.SaveChanges();
+
+        _db.Entry(ticket).Reference(t => t.Status).Load();
         return ticket;
     }
 
@@ -50,26 +55,28 @@ public class TicketService : ITicketService
     {
         var ticket = _db.Tickets
             .Include(t => t.AssigneeUser)
+            .Include(t => t.Status)
             .FirstOrDefault(t => t.Id == id);
         if (ticket is null) return null;
 
         ticket.AssigneeUserId = assigneeUserId;
         _db.SaveChanges();
-
-        // подгружаем имя назначенного исполнителя для ответа
         _db.Entry(ticket).Reference(t => t.AssigneeUser).Load();
         return ticket;
     }
 
-    public Ticket? ChangeStatus(int id, string status)
+    public Ticket? ChangeStatus(int id, string statusCode)
     {
         var ticket = _db.Tickets
             .Include(t => t.AssigneeUser)
+            .Include(t => t.Status)
             .FirstOrDefault(t => t.Id == id);
         if (ticket is null) return null;
 
+        var status = _db.Statuses.First(s => s.Code == statusCode);
+        ticket.StatusId = status.Id;
         ticket.Status = status;
-        if (status == TicketStatuses.Closed)
+        if (statusCode == TicketStatuses.Closed)
         {
             ticket.CompletedAt = DateTime.UtcNow;
         }
