@@ -75,3 +75,17 @@ npm run dev
 - операция DELETE отсутствует;
 - JWT хранится в localStorage;
 - подробнее — в [docs/known-defects.md](docs/known-defects.md).
+
+### Секреты (user-secrets или пример конфига)
+
+Строка подключения и JWT-ключ в Git не хранятся.
+
+Вариант 1 — user-secrets:
+cd backend
+dotnet user-secrets init
+dotnet user-secrets set "ConnectionStrings:Default" "Host=localhost;Port=5432;Database=course_tickets;Username=postgres;Password=ВАШ_ПАРОЛЬ"
+dotnet user-secrets set "Jwt:Key" "длинный-случайный-ключ-не-короче-32-символов"
+dotnet user-secrets set "Jwt:Issuer" "bars"
+dotnet user-secrets set "Jwt:Audience" "bars-client"
+
+Вариант 2 — скопировать `backend/appsettings.Development.json.example` в `backend/appsettings.Development.json` и заменить плейсхолдеры `CHANGE_ME` на свои значения. Файл с реальными секретами в Git не коммитить.
